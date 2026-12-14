@@ -1,8 +1,8 @@
 import { ConnectButton } from "@rainbow-me/rainbowkit";
 import { parseEther } from "viem";
 import { useAccount, useSwitchChain } from "wagmi";
-import { hardhat } from "wagmi/chains";
 import walletArt from "./assets/red-packet-hero.jpg";
+import { CHAIN, NETWORK_NAME } from "./chain";
 import { CreatePacket } from "./CreatePacket";
 import { formatAmount, shortAddress } from "./format";
 import { Icon } from "./Icon";
@@ -15,8 +15,8 @@ function App() {
   const { address, chainId, isConnected } = useAccount();
   // 切换网络，以及切换过程中的状态和错误
   const { switchChain, isPending: isSwitching, error: switchError } = useSwitchChain();
-  // 已连接，但钱包不在本地链上
-  const wrongNetwork = isConnected && chainId !== hardhat.id;
+  // 已连接，但钱包所在的链和页面使用的链不一致
+  const wrongNetwork = isConnected && chainId !== CHAIN.id;
   // 只有"已连接且网络正确"时才有值，下面用它判断能不能操作红包
   const user = isConnected && !wrongNetwork ? address : undefined;
 
@@ -30,11 +30,11 @@ function App() {
           ? formatAmount(parseEther(account.balanceFormatted))
           : "—";
         // 钱包按钮的文字和点击后的操作，共三种情况：正常、网络不对、未连接
-        const walletLabel = user ? "管理钱包" : wrongNetwork ? "切换到 Hardhat" : "连接钱包";
+        const walletLabel = user ? "管理钱包" : wrongNetwork ? `切换到 ${CHAIN.name}` : "连接钱包";
         const walletAction = user
           ? openAccountModal
           : wrongNetwork
-            ? () => switchChain({ chainId: hardhat.id })
+            ? () => switchChain({ chainId: CHAIN.id })
             : openConnectModal;
 
         return (
@@ -60,16 +60,16 @@ function App() {
                       type="button"
                       onClick={openChainModal}
                       aria-haspopup="dialog"
-                      aria-label={wrongNetwork ? "网络不匹配，切换网络" : "Hardhat，切换网络"}
+                      aria-label={wrongNetwork ? "网络不匹配，切换网络" : `${CHAIN.name}，切换网络`}
                     >
                       <span className="network-dot" aria-hidden="true" />
-                      {wrongNetwork ? "网络不匹配" : "Hardhat"}
+                      {wrongNetwork ? "网络不匹配" : CHAIN.name}
                       <Icon name="chevron" />
                     </button>
                   ) : (
                     <span className="network-pill">
                       <span className="network-dot" aria-hidden="true" />
-                      Hardhat
+                      {CHAIN.name}
                     </span>
                   )}
 
@@ -95,7 +95,7 @@ function App() {
             <main className="shell page">
               <div className="page-heading">
                 <h1>红包大厅</h1>
-                <p>在 Hardhat 本地网络发送和领取 ETH 红包。</p>
+                <p>在 {NETWORK_NAME}发送和领取 ETH 红包。</p>
               </div>
 
               {/* 钱包卡片：显示余额 */}
@@ -113,7 +113,7 @@ function App() {
                     <Icon name="arrow" />
                   </button>
                   {wrongNetwork && switchError && (
-                    <p className="wallet-error" role="alert">切换失败，请在钱包中选择 Hardhat 本地网络。</p>
+                    <p className="wallet-error" role="alert">切换失败，请在钱包中选择 {NETWORK_NAME}。</p>
                   )}
                 </div>
               </section>
@@ -137,7 +137,7 @@ function App() {
                     <div className="list-state">
                       <span className="state-icon"><Icon name={wrongNetwork ? "switch" : "packet"} /></span>
                       <p className="state-title">{wrongNetwork ? "钱包网络不匹配" : "连接钱包后查看红包"}</p>
-                      <p>{wrongNetwork ? "切换到 Hardhat 后即可领取红包。" : "查看可领取的红包和已到账的记录。"}</p>
+                      <p>{wrongNetwork ? `切换到 ${CHAIN.name} 后即可领取红包。` : "查看可领取的红包和已到账的记录。"}</p>
                     </div>
                   )}
                 </section>

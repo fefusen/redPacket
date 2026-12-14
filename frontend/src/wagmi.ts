@@ -1,7 +1,7 @@
 import { connectorsForWallets } from "@rainbow-me/rainbowkit";
 import { injectedWallet } from "@rainbow-me/rainbowkit/wallets";
 import { createConfig, http } from "wagmi";
-import { hardhat } from "wagmi/chains";
+import { CHAIN, RPC_URL } from "./chain";
 
 // RainbowKit 弹窗里显示的钱包
 // injectedWallet 表示浏览器插件钱包；已安装的 MetaMask 会被自动识别并单独列出来
@@ -17,13 +17,12 @@ const connectors = connectorsForWallets(
 
 // wagmi 的全局配置：连哪条链、支持哪些钱包、通过哪个节点读取数据
 export const config = createConfig({
-  // 支持的链。hardhat 是 wagmi 内置的本地链配置，Chain ID 为 31337
-  // 以后部署到 Sepolia 时，在这里加上 sepolia
-  chains: [hardhat],
+  // 支持的链，在 chain.ts 里切换
+  chains: [CHAIN],
   connectors,
 
-  // 每条链对应的节点地址，这里是 `pnpm hardhat node` 启动的本地节点
+  // 每条链对应的节点地址，页面通过它读取链上数据
   transports: {
-    [hardhat.id]: http("http://127.0.0.1:8545"),
+    [CHAIN.id]: http(RPC_URL),
   },
 });

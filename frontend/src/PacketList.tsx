@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { useQueryClient } from "@tanstack/react-query";
 import type { Address } from "viem";
 import { useReadContract, useWatchContractEvent } from "wagmi";
-import { hardhat } from "wagmi/chains";
+import { CHAIN, NETWORK_NAME } from "./chain";
 import { RED_PACKET_ABI, RED_PACKET_ADDRESS } from "./contract";
 import { Icon } from "./Icon";
 import { PacketCard } from "./PacketCard";
@@ -27,7 +27,7 @@ export function PacketList({ user }: { user: Address }) {
     address: RED_PACKET_ADDRESS,
     abi: RED_PACKET_ABI,
     functionName: "nextId",
-    chainId: hardhat.id,
+    chainId: CHAIN.id,
   });
 
   // 所有红包的总金额、总份数和领取记录
@@ -37,7 +37,7 @@ export function PacketList({ user }: { user: Address }) {
   useWatchContractEvent({
     address: RED_PACKET_ADDRESS,
     abi: RED_PACKET_ABI,
-    chainId: hardhat.id,
+    chainId: CHAIN.id,
     onLogs: () => {
       queryClient.invalidateQueries();
     },
@@ -48,7 +48,7 @@ export function PacketList({ user }: { user: Address }) {
     return (
       <div className="list-state">
         <p className="state-title" role="alert">读取红包失败</p>
-        <p>请检查本地链是否启动、合约是否已部署。</p>
+        <p>请检查{NETWORK_NAME}能否连接、合约是否已部署。</p>
         <button type="button" className="secondary" onClick={() => refetch()} disabled={isFetching}>
           {isFetching ? "读取中" : "重试"}
         </button>

@@ -7,7 +7,7 @@ import {
   useWaitForTransactionReceipt,
   useWriteContract,
 } from "wagmi";
-import { hardhat } from "wagmi/chains";
+import { CHAIN } from "./chain";
 import { RED_PACKET_ABI, RED_PACKET_ADDRESS } from "./contract";
 import { formatAmount, shortAddress } from "./format";
 import { Icon } from "./Icon";
@@ -17,7 +17,7 @@ import { findLuckiest, type PacketHistory } from "./usePacketHistory";
 const contract = {
   address: RED_PACKET_ADDRESS,
   abi: RED_PACKET_ABI,
-  chainId: hardhat.id,
+  chainId: CHAIN.id,
 } as const;
 
 type PacketCardProps = {
@@ -61,7 +61,7 @@ export function PacketCard({ id, user, now, history }: PacketCardProps) {
   });
   const receipt = useWaitForTransactionReceipt({
     hash: write.data,
-    chainId: hardhat.id,
+    chainId: CHAIN.id,
   });
 
   // 交易成功后，重新读取余额和红包信息

@@ -1,9 +1,22 @@
-// 合约地址：重新部署后如果地址变了，只需要改这里
-export const RED_PACKET_ADDRESS = "0x5FbDB2315678afecb367f032d93F642f64180aa3";
+import type { Address } from "viem";
+import { NETWORK } from "./chain";
 
-// 从哪个区块开始查询事件。本地链从 0 开始就行
-// 部署到 Sepolia 后要改成合约部署时的区块号，否则查询范围太大，节点可能会拒绝
-export const RED_PACKET_DEPLOY_BLOCK = 0n;
+// 每个网络上的合约地址和部署区块号。重新部署后如果变了，只需要改这里
+// deployBlock 表示从哪个区块开始查询事件，本地链从 0 开始就行
+const deployments: Record<typeof NETWORK, { address: Address; deployBlock: bigint }> = {
+  hardhat: {
+    address: "0x5FbDB2315678afecb367f032d93F642f64180aa3",
+    deployBlock: 0n,
+  },
+  sepolia: {
+    // TODO：部署到 Sepolia 后，换成真实的合约地址和部署区块号
+    address: "0x0000000000000000000000000000000000000000",
+    deployBlock: 0n,
+  },
+};
+
+export const RED_PACKET_ADDRESS = deployments[NETWORK].address;
+export const RED_PACKET_DEPLOY_BLOCK = deployments[NETWORK].deployBlock;
 
 // 合约的 ABI（函数和事件的说明），来自 artifacts/contracts/RedPacket.sol/RedPacket.json
 // 合约的函数或事件改动后，需要同步更新

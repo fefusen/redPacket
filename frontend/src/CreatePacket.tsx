@@ -3,7 +3,7 @@ import { useAddRecentTransaction } from "@rainbow-me/rainbowkit";
 import { useQueryClient } from "@tanstack/react-query";
 import { BaseError, parseEther, parseEventLogs } from "viem";
 import { useWaitForTransactionReceipt, useWriteContract } from "wagmi";
-import { hardhat } from "wagmi/chains";
+import { CHAIN } from "./chain";
 import { RED_PACKET_ABI, RED_PACKET_ADDRESS } from "./contract";
 import { Icon } from "./Icon";
 
@@ -44,7 +44,7 @@ export function CreatePacket({ enabled, walletLabel, walletAction, walletPending
   // 第二步：拿到交易哈希后，等待交易被打包上链
   const receipt = useWaitForTransactionReceipt({
     hash: write.data,
-    chainId: hardhat.id,
+    chainId: CHAIN.id,
   });
 
   // 交易成功后，让余额等链上数据重新读取
@@ -91,7 +91,7 @@ export function CreatePacket({ enabled, walletLabel, walletAction, walletPending
       functionName: "createRedPacket",
       args: [BigInt(count), isEqual, BigInt(deadline)],
       value, // 随交易转入合约的 ETH，只有发红包才需要
-      chainId: hardhat.id,
+      chainId: CHAIN.id,
     });
   }
 
