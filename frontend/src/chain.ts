@@ -4,7 +4,7 @@ import { hardhat, sepolia } from "wagmi/chains";
 // 页面使用哪个网络，只需要改这一行：
 //   "hardhat"：本地链，先用 `pnpm hardhat node` 启动
 //   "sepolia"：Sepolia 测试网，先在 contract.ts 里填好合约地址和部署区块号
-export const NETWORK = "hardhat" as "hardhat" | "sepolia";
+export const NETWORK = "sepolia" as "hardhat" | "sepolia";
 
 // 每个网络的链信息、节点地址和页面上显示的名字
 const networks: Record<typeof NETWORK, { chain: Chain; rpcUrl: string; name: string }> = {

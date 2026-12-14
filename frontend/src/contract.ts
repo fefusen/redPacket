@@ -10,8 +10,8 @@ const deployments: Record<typeof NETWORK, { address: Address; deployBlock: bigin
   },
   sepolia: {
     // TODO：部署到 Sepolia 后，换成真实的合约地址和部署区块号
-    address: "0x0000000000000000000000000000000000000000",
-    deployBlock: 0n,
+    address: "0x19aAECdCF0bbE4d1bFdd26D96C502F56dF09988C",
+    deployBlock: 12334347n,
   },
 };
 

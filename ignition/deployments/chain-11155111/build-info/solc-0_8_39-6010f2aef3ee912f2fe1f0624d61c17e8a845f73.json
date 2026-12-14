@@ -1,0 +1,49 @@
+{
+  "_format": "hh3-sol-build-info-1",
+  "id": "solc-0_8_39-6010f2aef3ee912f2fe1f0624d61c17e8a845f73",
+  "solcVersion": "0.8.39",
+  "solcLongVersion": "0.8.39+commit.ce47f2c8",
+  "compilerType": "solc",
+  "toolVersions": {
+    "hardhat": "3.25.0"
+  },
+  "userSourceNameMap": {
+    "contracts/RedPacket.sol": "project/contracts/RedPacket.sol"
+  },
+  "input": {
+    "language": "Solidity",
+    "settings": {
+      "evmVersion": "osaka",
+      "optimizer": {
+        "enabled": true,
+        "runs": 200
+      },
+      "outputSelection": {
+        "*": {
+          "": [
+            "ast"
+          ],
+          "*": [
+            "abi",
+            "evm.bytecode.linkReferences",
+            "evm.bytecode.object",
+            "evm.bytecode.opcodes",
+            "evm.bytecode.sourceMap",
+            "evm.deployedBytecode.immutableReferences",
+            "evm.deployedBytecode.linkReferences",
+            "evm.deployedBytecode.object",
+            "evm.deployedBytecode.opcodes",
+            "evm.deployedBytecode.sourceMap",
+            "evm.methodIdentifiers"
+          ]
+        }
+      },
+      "remappings": []
+    },
+    "sources": {
+      "project/contracts/RedPacket.sol": {
+        "content": "// SPDX-License-Identifier: GPL-3.0\npragma solidity >=0.8.0 <0.9.2;\n\ncontract RedPacket {\n    // 下一个红包编号\n    uint256 public nextId;\n    // 红包编号\n    mapping(uint256 => RedPacketInfo) public redPackets;\n    // 谁领过红包编号\n    mapping(uint256 => mapping(address => bool)) public redPacketReceived;\n    // 红包信息结构体\n    struct RedPacketInfo {\n        address sender;\n        uint256 totalAmount;\n        uint256 totalCount;\n        bool isEqual;\n        uint256 deadline;\n    }\n\n    // 事件，红包创建\n    event PacketCreated(uint256 indexed id, address indexed creator, uint256 amount, uint256 count);\n\n    // 创建红包\n    function createRedPacket(uint256 count, bool equal, uint256 deadline) external payable {\n        require(msg.value >= count, \"Amount too small\");\n        require(count > 0, \"Count must be greater than 0\");\n        require(deadline > block.timestamp, \"Deadline must be in the future\");\n\n        // 创建红包信息\n        redPackets[nextId] = RedPacketInfo({\n            sender: msg.sender,\n            totalAmount: msg.value,\n            totalCount: count,\n            isEqual: equal,\n            deadline: deadline\n        });\n\n        emit PacketCreated(nextId, msg.sender, msg.value, count);\n        nextId++;\n    }\n\n    // 事件，红包领取\n    event PacketReceived(uint256 indexed id, address indexed user, uint256 amount);\n\n    // 领取红包\n    function receiveRedPacket(uint256 id) external {\n        RedPacketInfo storage packet = redPackets[id];\n        require(!redPacketReceived[id][msg.sender], \"You have already received the red packet\");\n        require(packet.totalCount > 0, \"No more red packets available\");\n        require(packet.totalAmount > 0, \"No more red packets available\");\n        require(block.timestamp <= packet.deadline, \"Red packet has expired\");\n\n        uint256 amount;\n        if (packet.totalCount == 1) {\n            amount = packet.totalAmount;\n        } else {\n            if (packet.isEqual) {\n                amount = packet.totalAmount / packet.totalCount;\n            } else {\n                // 二倍均值法：范围是 1 到「剩余平均值 * 2 - 1」\n                uint256 max = (packet.totalAmount / packet.totalCount) * 2 - 1;\n                amount = uint256(keccak256(abi.encodePacked(block.prevrandao, block.timestamp, msg.sender, packet.totalCount))) % max + 1;\n            }\n        }\n        \n        // 标记已经得到红包\n        redPacketReceived[id][msg.sender] = true;\n        // 红包总是减一\n        packet.totalCount--;\n        // 红包总金额减少\n        packet.totalAmount -= amount;\n\n        // 转账给领取者\n        (bool success,) = payable(msg.sender).call{value: amount}(\"\");\n        require(success, \"Failed to transfer ETH\");\n        emit PacketReceived(id, msg.sender, amount);\n    }\n\n    // 事件，收回红包\n    event PacketRefund(uint256 indexed id, address indexed creator, uint256 amount);\n\n    // 红包过期收回红包\n    function refundRedPackets(uint256 id) external {\n        RedPacketInfo storage packet = redPackets[id];\n        require(msg.sender == packet.sender, \"Only the sender can refund the red packet\");\n        require(block.timestamp > packet.deadline, \"Red packet has not expired yet\");\n        // 执行退款逻辑\n        uint256 remainingAmount = packet.totalAmount;\n        require(remainingAmount > 0, \"No remaining amount to refund\");\n        packet.totalAmount = 0; // 防止重入攻击\n        (bool success,) = packet.sender.call{value: remainingAmount}(\"\");\n        require(success, \"Refund failed\");\n        emit PacketRefund(id, packet.sender, remainingAmount);\n    }\n}"
+      }
+    }
+  }
+}
