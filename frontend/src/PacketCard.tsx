@@ -66,7 +66,11 @@ export function PacketCard({ id, user, now, history }: PacketCardProps) {
 
   // 交易成功后，重新读取余额和红包信息
   useEffect(() => {
-    if (receipt.isSuccess) queryClient.invalidateQueries();
+    if (!receipt.isSuccess) return;
+    queryClient.invalidateQueries();
+    // 公共节点的数据可能会晚一点更新，所以 15 秒后再读一次
+    const timer = setTimeout(() => queryClient.invalidateQueries(), 15_000);
+    return () => clearTimeout(timer);
   }, [receipt.isSuccess, queryClient]);
 
   // 数据还没读到
@@ -87,9 +91,13 @@ export function PacketCard({ id, user, now, history }: PacketCardProps) {
   const isRefunded = !isEmpty && remainingAmount === 0n; // 还有份数但没有钱，说明已退款
   const isSender = isSameAddress(sender, user);
 
-  const canReceive = !isExpired && !isEmpty && !isRefunded && !hasReceived;
+  // 刚刚成功的操作：抢红包或退款。成功后马上隐藏对应的按钮，不用等节点更新数据
+  const justDone = receipt.isSuccess ? write.variables?.functionName : undefined;
+
+  const canReceive = !isExpired && !isEmpty && !isRefunded && !hasReceived && justDone !== "receiveRedPacket";
   // 和合约的退款条件一致：本人、已过期、还有余额
-  const canRefund = isSender && isExpired && remainingAmount > 0n;
+  const canRefund =
+    isSender && isExpired && remainingAmount > 0n && justDone !== "refundRedPackets";
 
   // 当前状态的文字说明
   let status = "可以领取";
