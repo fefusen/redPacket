@@ -1,0 +1,880 @@
+/* ---------- 页面宽度和居中 ---------- */
+.shell {
+  width: min(1104px, calc(100% - 56px));
+  margin-inline: auto;
+}
+
+/* ---------- 顶部导航 ---------- */
+.site-header {
+  background: var(--paper);
+  border-bottom: 1px solid var(--line);
+}
+
+.topbar {
+  min-height: 70px;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 20px;
+}
+
+.brand, .wallet-controls, .site-nav, .network-pill, .account-button,
+.wallet-title, .wallet-action, .panel-heading, .primary, .text-link,
+.token-pill, .packet-identity, .deadline {
+  display: inline-flex;
+  align-items: center;
+}
+
+.brand {
+  justify-self: start;
+  gap: 10px;
+  font-size: 17px;
+  font-weight: 750;
+  white-space: nowrap;
+}
+
+.brand-mark, .panel-icon, .state-icon, .account-avatar, .wallet-symbol, .packet-icon {
+  display: inline-grid;
+  flex: none;
+  place-items: center;
+}
+
+.brand-mark {
+  width: 36px;
+  height: 36px;
+  border-radius: 12px;
+  color: #ffe5b0;
+  background: linear-gradient(145deg, #bd3458, #8a1837);
+  box-shadow: inset 0 0 0 1px #ffffff30;
+}
+
+:where(.brand-mark, .panel-icon, .account-avatar, .wallet-symbol, .packet-icon) svg {
+  width: 20px;
+  height: 20px;
+}
+
+.site-nav {
+  gap: 6px;
+}
+
+.site-nav a {
+  border-radius: 10px;
+  padding: 9px 14px;
+  color: var(--muted);
+  font-size: 14px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.site-nav a:hover, .account-button:hover:enabled, button.network-pill:hover {
+  background: var(--soft);
+  color: var(--ink);
+}
+
+.wallet-controls {
+  justify-self: end;
+  gap: 8px;
+}
+
+/* ---------- 按钮的公共样式 ---------- */
+.network-pill, .account-button, .primary, .secondary, .wallet-action {
+  min-height: 40px;
+  gap: 8px;
+  border: 1px solid transparent;
+  border-radius: 11px;
+  padding: 0 13px;
+  font-size: 14px;
+  font-weight: 650;
+  white-space: nowrap;
+  transition: background-color .16s, border-color .16s, box-shadow .16s;
+}
+
+.network-pill, .account-button {
+  background: var(--paper);
+  border-color: var(--line);
+  color: var(--ink);
+}
+
+.network-pill {
+  font-size: 13px;
+}
+
+.network-dot {
+  width: 7px;
+  height: 7px;
+  flex: none;
+  border-radius: 100%;
+  background: #8e818c;
+}
+
+button.network-pill .network-dot {
+  background: #278354;
+}
+
+button.network-warning {
+  color: #803913;
+  background: #fff7ed;
+  border-color: #f4ded0;
+}
+
+button.network-warning .network-dot {
+  background: #c46d26;
+}
+
+.account-button {
+  padding-inline: 6px 10px;
+}
+
+.account-avatar {
+  width: 25px;
+  height: 25px;
+  border-radius: 50%;
+  color: #762342;
+  background: #f6dbe8;
+}
+
+.account-avatar svg {
+  width: 14px;
+  height: 14px;
+}
+
+.account-pending {
+  animation: pulse 1.5s ease-out infinite;
+}
+
+@keyframes pulse {
+  0% { box-shadow: 0 0 0 0 #a1204270; }
+  100% { box-shadow: 0 0 0 5px #a1204200; }
+}
+
+.account-address, .packet-sender, .claims {
+  font-family: ui-monospace, "SFMono-Regular", Consolas, monospace;
+  font-size: 12px;
+}
+
+.primary {
+  justify-content: center;
+  color: white;
+  background: var(--red);
+}
+
+.primary:hover:enabled {
+  background: var(--red-dark);
+  box-shadow: 0 3px 9px #a120422a;
+}
+
+:where(.network-pill, .account-button, .primary, .wallet-action, .text-link, .deadline) > svg {
+  flex: none;
+  width: 16px;
+  height: 16px;
+}
+
+button:disabled {
+  cursor: default;
+  opacity: .65;
+}
+
+/* ---------- 页面标题 ---------- */
+.page {
+  padding-block: 37px 48px;
+}
+
+.page-heading {
+  margin-bottom: 24px;
+}
+
+.page-heading h1 {
+  font-size: clamp(29px, 4vw, 38px);
+  font-weight: 780;
+  letter-spacing: -.045em;
+  line-height: 1.2;
+}
+
+.page-heading p {
+  margin-top: 7px;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+/* ---------- 钱包卡片 ---------- */
+.wallet-overview {
+  isolation: isolate;
+  position: relative;
+  overflow: hidden;
+  margin-bottom: 24px;
+  border: 1px solid #4a223b;
+  border-radius: 23px;
+  background: linear-gradient(115deg, #211626, #38172f 59%, #690f2b);
+  color: #fff;
+  box-shadow: 0 10px 28px #45172a1b;
+}
+
+.wallet-art {
+  position: absolute;
+  z-index: -1;
+  inset: -10% 0 auto auto;
+  width: auto;
+  height: 120%;
+  mask-image: linear-gradient(90deg, transparent, #000 45%);
+  opacity: .89;
+}
+
+.wallet-content {
+  width: fit-content;
+  max-width: 100%;
+  min-height: 232px;
+  padding: 24px 32px;
+}
+
+.wallet-title {
+  gap: 9px;
+  margin-bottom: 16px;
+}
+
+.wallet-title h2 {
+  font-size: 15px;
+  font-weight: 650;
+}
+
+.wallet-symbol {
+  width: 34px;
+  height: 34px;
+  border: 1px solid #ffffff2b;
+  border-radius: 11px;
+  background: #ffffff12;
+  color: #ffdbc0;
+}
+
+.wallet-caption {
+  color: #e5bfd1;
+  font-size: 13px;
+}
+
+.wallet-balance {
+  margin-top: 2px;
+  font-size: clamp(30px, 5vw, 44px);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -.055em;
+  line-height: 1.13;
+  overflow-wrap: anywhere;
+}
+
+.wallet-balance span {
+  margin-left: 4px;
+  color: #eccfdd;
+  font-size: .41em;
+  font-weight: 650;
+  letter-spacing: 0;
+}
+
+.wallet-action {
+  min-height: 36px;
+  margin-top: 16px;
+  border-color: #ffffff3d;
+  color: #fff;
+  background: #ffffff12;
+  font-size: 13px;
+}
+
+.wallet-action:hover:enabled {
+  background: #ffffff27;
+  border-color: #ffffff60;
+}
+
+.wallet-action:focus-visible {
+  outline-color: #ffdbb5;
+}
+
+.wallet-error {
+  margin-top: 8px;
+  color: #ffd7bd;
+  font-size: 13px;
+}
+
+/* ---------- 主体：左边发红包，右边列表 ---------- */
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, .79fr) minmax(0, 1.21fr);
+  align-items: start;
+  gap: 22px;
+}
+
+/* ---------- 白色面板 ---------- */
+.panel {
+  min-width: 0;
+  padding: 23px;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 21px;
+  box-shadow: var(--shadow);
+  scroll-margin-top: 20px;
+}
+
+.panel-heading {
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.panel-heading h2 {
+  font-size: 18px;
+  font-weight: 740;
+  letter-spacing: -.02em;
+}
+
+.panel-icon {
+  width: 36px;
+  height: 36px;
+  border-radius: 11px;
+  color: var(--red);
+  background: var(--blush);
+}
+
+.packet-panel .panel-icon {
+  color: #76518d;
+  background: #f1eaf6;
+}
+
+/* ---------- 发红包表单 ---------- */
+:where(.form-fields, .field, .detail) {
+  display: grid;
+}
+
+.form-fields {
+  gap: 15px;
+}
+
+.field, .type-field legend {
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 650;
+}
+
+.field {
+  min-width: 0;
+  gap: 5px;
+}
+
+.type-field legend {
+  padding: 0;
+  margin-bottom: 6px;
+}
+
+.type-options, .field-row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 11px;
+}
+
+.type-options {
+  gap: 4px;
+  padding: 4px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--soft);
+}
+
+.type-options label {
+  min-width: 0;
+  position: relative;
+}
+
+.type-options input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.type-options input:disabled {
+  cursor: default;
+}
+
+.type-options label > span {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 39px;
+  gap: 6px;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  color: var(--muted);
+  font-size: 14px;
+  font-weight: 650;
+}
+
+.type-options label svg {
+  width: 15px;
+  height: 15px;
+}
+
+.type-options input:checked + span {
+  background: var(--paper);
+  border-color: #ecdce4;
+  color: var(--red-dark);
+  box-shadow: 0 1px 3px #31102b0d;
+}
+
+.type-options input:focus-visible + span {
+  outline: 2px solid var(--red);
+  outline-offset: 1px;
+}
+
+.input-wrap {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+  min-height: 49px;
+  gap: 6px;
+  padding: 0 11px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--soft);
+}
+
+.input-wrap:focus-within {
+  border-color: #c55376;
+  box-shadow: 0 0 0 3px #a1204213;
+}
+
+.input-wrap input {
+  min-width: 0;
+  width: 100%;
+  padding: 9px 0;
+  border: 0;
+  outline: 0;
+  color: var(--ink);
+  background: transparent;
+  font-size: 16px;
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+}
+
+.input-wrap input:disabled {
+  -webkit-text-fill-color: var(--muted);
+  color: var(--muted);
+  opacity: 1;
+}
+
+.amount-field .input-wrap {
+  min-height: 66px;
+  padding-inline: 14px;
+}
+
+.amount-field input {
+  font-size: 27px;
+  font-weight: 650;
+  letter-spacing: -.04em;
+}
+
+.token-pill {
+  gap: 5px;
+  padding: 4px 8px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  color: var(--ink);
+  background: var(--paper);
+}
+
+.token-pill svg {
+  width: 13px;
+  height: 13px;
+  color: #76518d;
+}
+
+.input-unit {
+  white-space: nowrap;
+}
+
+.form-action {
+  width: 100%;
+  min-height: 46px;
+  margin-top: 17px;
+}
+
+/* ---------- 列表的空状态、加载和错误提示 ---------- */
+.list-state {
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  gap: 8px;
+  min-height: 334px;
+  padding: 26px 16px;
+  border: 1px dashed #e6dce7;
+  border-radius: 15px;
+  background: #fcfafc;
+  color: var(--muted);
+  font-size: 14px;
+  text-align: center;
+}
+
+.state-title {
+  color: var(--ink);
+  font-size: 16px;
+  font-weight: 710;
+}
+
+.state-icon {
+  width: 53px;
+  height: 53px;
+  margin-bottom: 5px;
+  border: 1px solid #f0dce5;
+  border-radius: 16px;
+  color: var(--red);
+  background: var(--blush);
+  transform: rotate(-7deg);
+}
+
+.state-icon svg {
+  width: 26px;
+  height: 26px;
+}
+
+.text-link {
+  min-height: 40px;
+  gap: 6px;
+  color: var(--red);
+  font-weight: 650;
+}
+
+.text-link:hover {
+  text-decoration: underline;
+}
+
+.packet-count {
+  margin-top: -7px;
+  margin-bottom: 12px;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+/* ---------- 红包卡片 ---------- */
+.packets {
+  display: grid;
+  gap: 12px;
+}
+
+.packet, .packet-placeholder {
+  overflow: hidden;
+  padding: 15px;
+  border: 1px solid var(--line);
+  border-radius: 15px;
+  background: #fdfcfd;
+}
+
+.packet-placeholder {
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.packet-top, .packet-amount-row, .packet-meta, .claims li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px 10px;
+}
+
+.packet-identity {
+  min-width: 0;
+  gap: 9px;
+}
+
+.packet-identity h3, .claim-history h3 {
+  font-size: 14px;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
+.packet-identity h3 span, .packet-sender, .mini-label, .packet-meta, .deadline {
+  color: var(--muted);
+}
+
+.packet-icon {
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  background: var(--blush);
+  color: var(--red);
+}
+
+.packet-icon svg {
+  width: 17px;
+  height: 17px;
+}
+
+.status, .lucky {
+  width: fit-content;
+  padding: 3px 8px;
+  border-radius: 999px;
+  background: var(--soft);
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 650;
+}
+
+.status-open {
+  background: #e8f5ed;
+  color: #226740;
+}
+
+.detail {
+  gap: 11px;
+  margin-top: 11px;
+}
+
+.packet-amount-row {
+  padding: 10px 12px;
+  border-radius: 11px;
+  background: var(--soft);
+}
+
+.mini-label, .packet-meta, .deadline {
+  font-size: 12px;
+}
+
+.packet-amount {
+  font-size: 22px;
+  font-weight: 720;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+
+.packet-amount span {
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.grab {
+  min-height: 36px;
+  font-size: 13px;
+}
+
+.packet-progress progress {
+  display: block;
+  appearance: none;
+  width: 100%;
+  height: 5px;
+  margin-top: 6px;
+  border: none;
+  border-radius: 999px;
+  background: var(--blush);
+  color: var(--red);
+}
+
+.packet-progress progress::-webkit-progress-bar {
+  border-radius: 999px;
+  background: var(--blush);
+}
+
+.packet-progress progress::-webkit-progress-value {
+  border-radius: 999px;
+  background: var(--red);
+}
+
+.packet-progress progress::-moz-progress-bar {
+  border-radius: 999px;
+  background: var(--red);
+}
+
+.deadline {
+  gap: 5px;
+}
+
+.deadline svg {
+  width: 13px;
+  height: 13px;
+}
+
+/* ---------- 领取记录 ---------- */
+.claim-history {
+  padding-top: 9px;
+  border-top: 1px solid var(--line);
+}
+
+.claims li {
+  justify-content: flex-start;
+  margin-top: 6px;
+}
+
+.claim-amount {
+  margin-left: auto;
+}
+
+.lucky {
+  color: #75491e;
+  background: #fcf0d8;
+  font-family: system-ui, sans-serif;
+}
+
+.secondary {
+  min-height: 36px;
+  width: fit-content;
+  border-color: #ebceda;
+  background: var(--blush);
+  color: var(--red-dark);
+}
+
+.secondary:hover:enabled {
+  background: #f5dae6;
+}
+
+/* ---------- 提示信息 ---------- */
+.alert, .success, .my-claim {
+  padding: 8px 10px;
+  border-radius: 9px;
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+
+.create-panel :is(.alert, .success) {
+  margin-top: 10px;
+}
+
+.alert {
+  color: var(--red-dark);
+  background: var(--blush);
+}
+
+.success, .my-claim {
+  color: #226740;
+  background: #e8f5ed;
+}
+
+/* ---------- 加载动画 ---------- */
+.spinner {
+  flex: none;
+  width: 16px;
+  height: 16px;
+  border: 2px solid currentColor;
+  border-right-color: transparent;
+  border-radius: 50%;
+  animation: spin .7s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+/* ---------- 手机和小屏幕：改成上下排列 ---------- */
+@media (max-width: 740px) {
+  .shell {
+    width: calc(100% - 32px);
+  }
+
+  .topbar {
+    min-height: 60px;
+    grid-template-columns: 1fr auto;
+    gap: 10px;
+  }
+
+  .site-nav {
+    display: none;
+  }
+
+  .page {
+    padding-block: 26px 32px;
+  }
+
+  .page-heading {
+    margin-bottom: 18px;
+  }
+
+  .wallet-overview {
+    margin-bottom: 16px;
+    border-radius: 18px;
+  }
+
+  .wallet-content {
+    min-height: 209px;
+    padding: 20px;
+  }
+
+  .wallet-art {
+    inset: 0 0 0 auto;
+    width: 65%;
+    height: 100%;
+    object-fit: cover;
+    object-position: right center;
+  }
+
+  .layout {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+  }
+
+  .panel {
+    padding: 17px;
+    border-radius: 17px;
+  }
+
+  .list-state {
+    min-height: 178px;
+  }
+}
+
+/* ---------- 窄屏手机 ---------- */
+@media (max-width: 410px) {
+  .brand {
+    gap: 6px;
+    font-size: 15px;
+  }
+
+  .brand-mark {
+    width: 32px;
+    height: 32px;
+  }
+
+  .wallet-controls {
+    gap: 5px;
+  }
+
+  .network-pill, .connect-button {
+    min-height: 36px;
+    padding-inline: 7px;
+    gap: 5px;
+    font-size: 12px;
+  }
+
+  .account-button {
+    min-height: 36px;
+    padding-inline: 5px 7px;
+    gap: 5px;
+  }
+
+  .account-address {
+    font-size: 11px;
+  }
+
+  .wallet-art {
+    width: 74%;
+    mask-image: linear-gradient(90deg, transparent 15%, #000 68%);
+    opacity: .66;
+  }
+}
+
+/* ---------- 特别窄的手机：只显示账户图标 ---------- */
+@media (max-width: 370px) {
+  .account-button {
+    min-width: 40px;
+    justify-content: center;
+  }
+
+  .account-address, .account-button > svg {
+    display: none;
+  }
+}
+
+/* ---------- 用户在系统里关闭了动画时，不播放动画 ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .account-pending, .spinner {
+    animation: none;
+  }
+
+  .network-pill, .account-button, .primary, .secondary, .wallet-action {
+    transition: none;
+  }
+}

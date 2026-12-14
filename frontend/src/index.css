@@ -1,0 +1,56 @@
+/* 全局颜色和基础样式，想换配色改这里的变量就行 */
+:root {
+  --page: #f7f5f7;
+  --paper: #fff;
+  --ink: #251e28;
+  --muted: #6e6370;
+  --line: #eae4ea;
+  --soft: #f7f4f7;
+  --red: #a12042;
+  --red-dark: #811734;
+  --blush: #f9eaf0;
+  --shadow: 0 2px 4px #25132c04, 0 10px 30px #25132c05;
+
+  color-scheme: light;
+  font: 16px/1.55 system-ui, "PingFang SC", "Microsoft YaHei", sans-serif;
+  color: var(--ink);
+  background: var(--page);
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+body, h1, h2, h3, p, ul, dl, dd {
+  margin: 0;
+}
+
+ul {
+  padding: 0;
+  list-style: none;
+}
+
+button, input {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+fieldset {
+  min-inline-size: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+:focus-visible {
+  outline: 2px solid var(--red);
+  outline-offset: 3px;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
